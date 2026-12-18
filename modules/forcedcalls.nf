@@ -1,7 +1,7 @@
 process forcedcalls {
 
 	publishDir "$samples.projectResultsDir/concordanceCheckSnps/", mode: 'copy', overwrite: true, pattern: '*.concordanceCheckCalls.vcf'
-	module = [params.bcfToolsVersion]
+	module = [ params.bcfToolsVersion ]
 	label 'forcedcalls'
 
     input:

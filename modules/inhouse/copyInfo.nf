@@ -2,7 +2,7 @@ process copyInfo {
 	label 'copyInfo'
 	def rawdata = file(params.samplesheet).getBaseName()
 
-  module = [params.interopVersion]
+  module = [ params.interopVersion ]
 
 	publishDir "!{params.resultsDir}/${rawdata}", mode: 'copy', pattern: "Info"
 

@@ -1,7 +1,7 @@
 process coverage_inhouse {
 	maxForks 20
 
-	module = [params.htsLibVersion, params.bcfToolsVersion, params.gVCFBEDVersion]
+	module = [ params.htsLibVersion, params.bcfToolsVersion, params.gVCFBEDVersion ]
 
 	publishDir "${samples.projectResultsDir}/coverage", mode: 'copy', saveAs: { filename ->
 

@@ -2,7 +2,7 @@ process capture_and_reheader {
 
   publishDir "$samples.projectResultsDir/variants", mode: 'copy', overwrite: true
   label 'reheader'
-   module = [params.bedToolsVersion, params.bcfToolsVersion, params.htsLibVersion]
+   module = [ params.bedToolsVersion, params.bcfToolsVersion, params.htsLibVersion ]
 
   input: 
     tuple val(samples), path(genotypedVCFgz_in), path(vcf_index), path(gvcf_files) 

@@ -1,7 +1,7 @@
 process coverage {
 	maxForks 20
 
-	module = [params.gVCFBEDVersion, params.bcfToolsVersion, params.htsLibVersion]
+	module = [ params.gVCFBEDVersion, params.bcfToolsVersion, params.htsLibVersion ]
 
 	publishDir "${samples.projectResultsDir}/coverage", mode: 'copy', saveAs: { filename ->
 		def gender = samples.Gender ? samples.Gender.toLowerCase() : 'unknown'

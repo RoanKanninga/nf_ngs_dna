@@ -1,5 +1,5 @@
 process preprocess {
-	module = [params.bedToolsVersion, params.bcfToolsVersion, params.htsLibVersion]
+	module = [ params.bedToolsVersion, params.bcfToolsVersion, params.htsLibVersion ]
 
   publishDir "${samples.projectResultsDir}/alignment", mode: 'move', pattern: "${samples.externalSampleID}.{bam*,cram*}"
 
