@@ -1,6 +1,6 @@
 process preprocess_inhouse {
 
-	module = ['BEDTools/2.30.0-GCCcore-11.3.0','HTSlib/1.16-GCCcore-11.3.0','BCFtools/1.16-GCCcore-11.3.0']
+	module = [params.bedToolsVersion, params.bcfToolsVersion, params.htsLibVersion]
 
 	publishDir "${samples.projectResultsDir}", mode: 'copy', saveAs: { filename ->
 		if (filename.endsWith('.vcf.gz') || filename.endsWith('.vcf.gz.tbi') || filename.endsWith('.roh.bed') || filename.endsWith('.baf.bw')) {

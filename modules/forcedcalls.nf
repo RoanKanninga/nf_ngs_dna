@@ -1,7 +1,7 @@
 process forcedcalls {
 
 	publishDir "$samples.projectResultsDir/concordanceCheckSnps/", mode: 'copy', overwrite: true, pattern: '*.concordanceCheckCalls.vcf'
-	module = ['BCFtools/1.16-GCCcore-11.3.0']
+	module = [params.bcfToolsVersion]
 	label 'forcedcalls'
 
     input:

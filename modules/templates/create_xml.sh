@@ -82,4 +82,4 @@ ucscLinkunipDomain=$(cat "/apps/data/nf_ngs_dna/default_link_to_ucsc_unipDomain.
 </Session>
 EOH
 
-ln -s "!{recurrentCNVsBed}" 'hg38_recurrentCNVs.bed'
+ln -s "!{params.recurrentCNVsBed}" 'hg38_recurrentCNVs.bed'

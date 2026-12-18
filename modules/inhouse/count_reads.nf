@@ -1,7 +1,7 @@
 process count_reads {
 	def rawdata = file(params.samplesheet).getBaseName()
 	label 'count_reads'
-	module = ['HTSlib/1.16-GCCcore-11.3.0']
+	module = [params.htsLibVersion]
 
 	input:
 	val(dummy)

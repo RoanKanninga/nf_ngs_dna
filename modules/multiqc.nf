@@ -11,8 +11,8 @@ process multiqc {
 	shell:
 	def s = samples.flatten().find{ it.projectResultsDir }
 	"""
-		ml purge
-		ml multiqc/1.35-GCCcore-11.3.0
+		module purge
+		module load multiqc/1.35-GCCcore-11.3.0
 			multiqc "${s.projectResultsDir}/qc/" -o .
 	"""
 }
