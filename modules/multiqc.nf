@@ -12,8 +12,8 @@ process multiqc {
 	shell:
 	'''
 		pathToScript="${EBROOTNF_NGS_DNA}/scripts"
-		ml purge
-		ml multiqc/1.35-GCCcore-11.3.0
+		module purge
+		module load !{params.multiqcVersion}
 		if	multiqc "!{samples.flatten().find{ it.multiqcFolder }.multiqcFolder}" -o .
 		then	
 			python "${pathToScript}/createStatsFile.py" > "multiqc_data/stats.tsv"

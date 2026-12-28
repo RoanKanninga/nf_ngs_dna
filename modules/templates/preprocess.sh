@@ -57,6 +57,7 @@ tabix -p vcf "!{samples.externalSampleID}.variant.calls.genotyped.vcf.gz"
 
 if [[ -e "!{samples.externalSampleID}.hard-filtered.gvcf.gz" ]]
 then
+	echo "reheadering GVCF"
 	bcftools reheader -s "!{samples.externalSampleID}.newVCFHeader.txt" "!{samples.externalSampleID}.hard-filtered.gvcf.gz" -o "!{samples.externalSampleID}.hard-filtered.g.vcf.gz"
 	tabix -p vcf "!{samples.externalSampleID}.hard-filtered.g.vcf.gz"
 	md5sum "!{samples.externalSampleID}.hard-filtered.g.vcf.gz" > "!{samples.externalSampleID}.hard-filtered.g.vcf.gz.md5"
@@ -67,12 +68,14 @@ fi
 #
 if [[ -e "!{samples.externalSampleID}.sv.vcf.gz" ]]
 then
+	echo "reheadering SV"
 	bcftools reheader -s "!{samples.externalSampleID}.newVCFHeader.txt" "!{samples.externalSampleID}.sv.vcf.gz" -o "!{samples.externalSampleID}.sv.reheadered.vcf.gz"
 	tabix -p vcf "!{samples.externalSampleID}.sv.reheadered.vcf.gz"
 fi
 
 if [[ -e "!{samples.externalSampleID}.cnv.vcf.gz" ]]
 then
+		echo "reheadering CNV"
 	bcftools reheader -s "!{samples.externalSampleID}.newVCFHeader.txt" "!{samples.externalSampleID}.cnv.vcf.gz" -o "!{samples.externalSampleID}.cnv.reheadered.vcf.gz"
 	mv "!{samples.externalSampleID}.cnv.reheadered.vcf.gz" "!{samples.externalSampleID}.cnv.vcf.gz"
 	tabix -p vcf "!{samples.externalSampleID}.cnv.vcf.gz"
@@ -97,12 +100,14 @@ fi
 
 if [[ -e "!{samples.externalSampleID}.targeted.vcf.gz" ]]
 then
+	echo "reheadering TARGETED"
 	bcftools reheader -s "!{samples.externalSampleID}.newVCFHeader.txt" "!{samples.externalSampleID}.targeted.vcf.gz" -o "!{samples.externalSampleID}.targeted.reheadered.vcf.gz"
 	tabix -p vcf "!{samples.externalSampleID}.targeted.reheadered.vcf.gz"
 fi
 
 if [[ -e "!{samples.externalSampleID}.repeats.vcf.gz" ]]
 then
+	echo "reheadering REPEATS"
 	bcftools reheader -s "!{samples.externalSampleID}.newVCFHeader.txt" "!{samples.externalSampleID}.repeats.vcf.gz" -o "!{samples.externalSampleID}.repeats.reheadered.vcf.gz"
 	tabix -p vcf "!{samples.externalSampleID}.repeats.reheadered.vcf.gz"
 fi
